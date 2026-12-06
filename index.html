@@ -7766,7 +7766,7 @@
       const key = "p" + post.id;
       const session = await getAnonSession();
       const data = { clusterId: post.clusterId, topic: post.topic, penName: post.penName, content: post.content, createdAt: { ".sv": "timestamp" } };
-      const patch = { ["owners/" + key]: session.uid };
+      const patch = {};
       if (post.approved) patch["posts/" + key] = data;
       else patch["pending/" + key] = { ...data, flag: post.flag };
       await requestJson(`${DB_URL}/.json?auth=${encodeURIComponent(session.token)}`, { method: "PATCH", body: JSON.stringify(patch) });
